@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gizlilik Politikası — Bozok Topluluk</title>
+  <meta name="description" content="Bozok Topluluk mobil uygulaması Gizlilik Politikası. Geliştirici: SharK Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bozok-red: #D21419;
+      --bozok-dark: #7A1B1B;
+      --surface: #FFFFFF;
+      --bg: #F8F9FA;
+      --text: #212529;
+      --muted: #5C646B;
+      --border: #E9ECEF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--bozok-red);
+      text-decoration: none;
+    }
+
+    .top-links a {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 16px;
+    }
+
+    .top-links a:hover,
+    .top-links a.active {
+      color: var(--bozok-red);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--bozok-red) 0%, var(--bozok-dark) 100%);
+      color: #FFFFFF;
+      padding: 42px 20px 52px;
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    main {
+      max-width: 860px;
+      margin: -24px auto 60px;
+      padding: 0 20px;
+    }
+
+    .policy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(22px, 4vw, 36px);
+      box-shadow: 0 6px 24px rgba(17, 24, 39, 0.06);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+    }
+
+    .meta-grid strong {
+      display: block;
+      color: var(--bozok-dark);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 28px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(210, 20, 25, 0.14);
+    }
+
+    p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    .highlight-box {
+      background: rgba(210, 20, 25, 0.05);
+      border-left: 4px solid var(--bozok-red);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    a {
+      color: var(--bozok-red);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 20px 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Bozok Topluluk</a>
+      <div class="top-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a class="active" href="privacy.html">Gizlilik Politikası</a>
+        <a href="delete-account.html">Hesap Silme</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="header-inner">
+      <h1>Gizlilik Politikası</h1>
+      <p>Bozok Topluluk mobil uygulaması için kişisel verilerin korunması ve gizlilik ilkeleri</p>
+    </div>
+  </header>
+
+  <main>
+    <article class="policy-card">
+      <div class="meta-grid">
+        <div>
+          <strong>Uygulama Adı</strong>
+          <span>Bozok Topluluk</span>
+        </div>
+        <div>
+          <strong>Geliştirici</strong>
+          <span>SharK Studio</span>
+        </div>
+        <div>
+          <strong>İletişim E-postası</strong>
+          <span><a href="mailto:sharkstudio.tr06@gmail.com">sharkstudio.tr06@gmail.com</a></span>
+        </div>
+        <div>
+          <strong>Son Güncelleme</strong>
+          <span>Aralık 2026</span>
+        </div>
+      </div>
+
+      <p>
+        <strong>SharK Studio</strong> tarafından geliştirilen <strong>Bozok Topluluk</strong> mobil uygulamasını
+        kullandığınızda kişisel verilerinizin gizliliğine ve güvenliğine büyük önem veriyoruz.
+        Bu Gizlilik Politikası; hangi verilerin toplandığını, nasıl kullanıldığını, nasıl korunduğunu
+        ve verileriniz üzerindeki haklarınızı açıkça belirtmektedir.
+      </p>
+
+      <h2>1. Toplanan Kişisel Veriler</h2>
+      <p>
+        Uygulamanın temel işlevlerini (kimlik doğrulama, topluluk üyeliği, etkinlik katılımı ve iletişim)
+        sunabilmek amacıyla yalnızca aşağıdaki veriler toplanmaktadır:
+      </p>
+      <ul>
+        <li><strong>Kimlik ve Profil Bilgileri:</strong> Ad, soyad ve cinsiyet bilgisi (yerel profil avatarı seçimi için).</li>
+        <li><strong>Üniversite E-posta Adresi:</strong> Yalnızca <code>@ogr.bozok.edu.tr</code> uzantılı öğrenci e-posta adresi (hesap doğrulama, 6 haneli OTP kodu gönderimi ve parola sıfırlama işlemleri için).</li>
+        <li><strong>İletişim Bilgisi:</strong> Telefon numarası (etkinlik ve topluluk yönetimi iletişimi için).</li>
+        <li><strong>Topluluk ve Etkinlik Verileri:</strong> Üye olunan topluluklar, topluluk içi roller, kayıt olunan etkinlikler ve katılım bilgileri.</li>
+        <li><strong>Kullanıcı İçerikleri:</strong> Üyesi olunan toplulukların sohbet kanallarında gönderilen mesajlar ve "Öneri &amp; Geri Bildirim" formu aracılığıyla iletilen başlık ve mesaj kayıtları.</li>
+      </ul>
+
+      <h2>2. Verilerin Kullanım Amaçları</h2>
+      <p>Toplanan veriler yalnızca aşağıdaki amaçlarla işlenir:</p>
+      <ul>
+        <li>Öğrenci kimliğini <code>@ogr.bozok.edu.tr</code> uzantılı e-posta ve 6 haneli doğrulama kodu (OTP) ile doğrulamak,</li>
+        <li>Topluluklara üyelik, etkinliklere katılım ve kontenjan takibini sağlamak,</li>
+        <li>Üyelere özel topluluk duyurularını, etkinliklerini ve canlı sohbet kanallarını sunmak,</li>
+        <li>Kullanıcı geri bildirimlerini değerlendirerek uygulamanın güvenliğini ve performansını iyileştirmek.</li>
+      </ul>
+
+      <h2>3. Veri Saklama, Güvenlik ve Şifreleme</h2>
+      <div class="highlight-box">
+        Tüm kullanıcı verileri, modern bulut veritabanı altyapısı olan <strong>Supabase</strong> üzerinde
+        güvenli biçimde barındırılmakta; istemci ile sunucu arasındaki tüm veri iletişimi
+        <strong>HTTPS / TLS</strong> protokolü ile şifrelenerek aktarılmaktadır.
+      </div>
+      <p>
+        Veritabanı erişimleri Satır Düzeyinde Güvenlik (Row Level Security - RLS) politikalarıyla
+        sınırlandırılmıştır; kullanıcılar yalnızca yetkili oldukları verileri görüntüleyebilir veya
+        güncelleyebilir. Parolalar düz metin olarak saklanmaz, endüstri standardı kriptografik özetleme
+        (hashing) yöntemleriyle korunur.
+      </p>
+
+      <h2>4. Üçüncü Taraflarla Paylaşım</h2>
+      <p>
+        <strong>Kişisel verileriniz hiçbir koşulda üçüncü taraflara satılmaz, kiralanmaz veya reklam amaçlı paylaşılmaz.</strong>
+        Veriler yalnızca uygulamanın teknik altyapısını sağlayan veritabanı ve kimlik doğrulama
+        hizmeti (Supabase) kapsamında, hizmetin gerektirdiği ölçüde işlenir. Uygulama içerisinde
+        üçüncü taraf reklam ağı veya izleme (tracking) SDK'sı bulunmamaktadır.
+      </p>
+
+      <h2>5. Çocukların Gizliliği</h2>
+      <p>
+        Bozok Topluluk uygulaması üniversite öğrencilerine yönelik bir platformdur ve 13 yaşın
+        altındaki çocuklara yönelik değildir. 13 yaş altı bireylerden bilerek kişisel veri toplanmaz.
+      </p>
+
+      <h2>6. Veri Saklama Süresi ve Hesap Silme Hakları</h2>
+      <p>
+        Kişisel verileriniz, hesabınız aktif olduğu sürece saklanır. Dilediğiniz zaman hesabınızı ve
+        hesabınıza bağlı tüm kişisel verileri kalıcı olarak silme hakkına sahipsiniz:
+      </p>
+      <ul>
+        <li>
+          <strong>Uygulama İçi Anında Silme:</strong> Uygulama içinde
+          <em>Profilim &rarr; Hesabımı Sil</em> adımlarını izleyerek e-posta adresinize gönderilen
+          6 haneli doğrulama kodu (OTP) onayıyla hesabınızı ve tüm verilerinizi anında kalıcı olarak silebilirsiniz.
+        </li>
+        <li>
+          <strong>E-posta Yoluyla Talep:</strong> Uygulamaya erişiminiz yoksa
+          <a href="mailto:sharkstudio.tr06@gmail.com">sharkstudio.tr06@gmail.com</a> adresine kayıtlı
+          <code>@ogr.bozok.edu.tr</code> e-posta adresinizden hesap silme talebi gönderebilirsiniz.
+        </li>
+      </ul>
+      <p>
+        Hesap silme süreci ve silinen veri kategorileri hakkında ayrıntılı bilgi için
+        <a href="delete-account.html">Hesap ve Veri Silme Sayfası</a>nı inceleyebilirsiniz.
+      </p>
+
+      <h2>7. Politika Değişiklikleri ve İletişim</h2>
+      <p>
+        Bu Gizlilik Politikası gerektiğinde güncellenebilir; güncel sürüm her zaman bu sayfa üzerinden
+        yayınlanır. Gizlilik politikamızla ilgili her türlü soru, görüş ve veri talebiniz için
+        geliştirici ekibimizle iletişime geçebilirsiniz:
+      </p>
+      <p>
+        <strong>Geliştirici:</strong> SharK Studio<br />
+        <strong>E-posta:</strong> <a href="mailto:sharkstudio.tr06@gmail.com">sharkstudio.tr06@gmail.com</a>
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    &copy; 2026 SharK Studio — Bozok Topluluk
+  </footer>
+</body>
+</html>

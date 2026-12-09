@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bozok Topluluk — Yozgat Bozok Üniversitesi Öğrenci Toplulukları Portalı</title>
+  <meta name="description" content="Bozok Topluluk mobil uygulaması resmi bilgilendirme, gizlilik politikası ve hesap silme portalı. Geliştirici: SharK Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bozok-red: #D21419;
+      --bozok-dark: #7A1B1B;
+      --surface: #FFFFFF;
+      --bg: #F8F9FA;
+      --text: #212529;
+      --muted: #6C757D;
+      --border: #E9ECEF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--bozok-red) 0%, var(--bozok-dark) 100%);
+      color: #FFFFFF;
+      padding: 56px 20px 64px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    main {
+      max-width: 920px;
+      margin: -32px auto 60px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 6px 24px rgba(17, 24, 39, 0.06);
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .accent-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bozok-red);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .feature-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .feature-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--bozok-dark);
+      margin-bottom: 6px;
+    }
+
+    .feature-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .nav-card {
+      display: block;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-card:hover {
+      border-color: var(--bozok-red);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(210, 20, 25, 0.1);
+    }
+
+    .nav-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--bozok-red);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      background: rgba(210, 20, 25, 0.05);
+      border: 1px solid rgba(210, 20, 25, 0.2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .contact-box strong {
+      color: var(--text);
+      display: block;
+      font-size: 15px;
+    }
+
+    .contact-box span {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--bozok-red);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--bozok-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--bozok-red);
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 8px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">Yozgat Bozok Üniversitesi • Öğrenci Portalı</div>
+    <h1>Bozok Topluluk</h1>
+    <p>
+      Öğrenci topluluklarını keşfetmek, kampüs duyurularını ve etkinliklerini takip etmek,
+      topluluk üyeleriyle canlı iletişim kurmak için geliştirilen dijital topluluk platformu.
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2><span class="accent-dot"></span> Uygulama Hakkında</h2>
+      <p>
+        <strong>Bozok Topluluk</strong>, yalnızca <code>@ogr.bozok.edu.tr</code> uzantılı üniversite
+        e-posta adresine sahip öğrencilerin güvenli 6 haneli doğrulama kodu (OTP) ile katılabildiği
+        topluluk yönetim ve iletişim uygulamasıdır.
+      </p>
+      <div class="features">
+        <div class="feature-box">
+          <h3>Topluluk Keşfi &amp; Üyelik</h3>
+          <p>Üniversite bünyesindeki öğrenci topluluklarını inceleyin, tek dokunuşla üye olun.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Duyurular &amp; Etkinlikler</h3>
+          <p>Genel ve topluluklara özel duyuruları takip edin, etkinliklere anında kayıt olun.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Üyelere Özel Canlı Sohbet</h3>
+          <p>Üyesi olduğunuz toplulukların gerçek zamanlı sohbet kanallarında güvenle iletişim kurun.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="accent-dot"></span> Yasal Bilgilendirme ve Veri Güvenliği</h2>
+      <p>
+        Kullanıcı gizliliği ve hesap güvenliği önceliğimizdir. Gizlilik politikamıza ve
+        hesap silme prosedürümüze aşağıdaki bağlantılardan ulaşabilirsiniz.
+      </p>
+      <div class="links-grid">
+        <a class="nav-card" href="privacy.html">
+          <div class="nav-card-title">
+            <span>Gizlilik Politikası</span>
+            <span>&rarr;</span>
+          </div>
+          <div class="nav-card-desc">
+            Toplanan veriler, şifreli saklama standartları ve kullanıcı gizlilik hakları hakkında detaylı bilgi.
+          </div>
+        </a>
+        <a class="nav-card" href="delete-account.html">
+          <div class="nav-card-title">
+            <span>Hesap ve Veri Silme</span>
+            <span>&rarr;</span>
+          </div>
+          <div class="nav-card-desc">
+            Uygulama içinden 6 haneli OTP onayı ile veya e-posta yoluyla hesabınızı kalıcı olarak silme adımları.
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="accent-dot"></span> Geliştirici ve İletişim</h2>
+      <div class="contact-box">
+        <div>
+          <strong>SharK Studio</strong>
+          <span>Destek, gizlilik soruları ve veri talepleri için resmi iletişim kanalı</span>
+        </div>
+        <a class="btn-primary" href="mailto:sharkstudio.tr06@gmail.com">sharkstudio.tr06@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 SharK Studio — Bozok Topluluk</div>
+    <div style="margin-top: 8px;">
+      <a href="privacy.html">Gizlilik Politikası</a>
+      &middot;
+      <a href="delete-account.html">Hesap Silme</a>
+    </div>
+  </footer>
+</body>
+</html>

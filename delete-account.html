@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hesap ve Veri Silme — Bozok Topluluk</title>
+  <meta name="description" content="Bozok Topluluk uygulaması hesap ve kişisel veri silme talimatları. Geliştirici: SharK Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bozok-red: #D21419;
+      --bozok-dark: #7A1B1B;
+      --surface: #FFFFFF;
+      --bg: #F8F9FA;
+      --text: #212529;
+      --muted: #5C646B;
+      --border: #E9ECEF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--bozok-red);
+      text-decoration: none;
+    }
+
+    .top-links a {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 16px;
+    }
+
+    .top-links a:hover,
+    .top-links a.active {
+      color: var(--bozok-red);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--bozok-red) 0%, var(--bozok-dark) 100%);
+      color: #FFFFFF;
+      padding: 42px 20px 52px;
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    main {
+      max-width: 860px;
+      margin: -24px auto 60px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(22px, 4vw, 34px);
+      box-shadow: 0 6px 24px rgba(17, 24, 39, 0.06);
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .steps {
+      list-style: none;
+      margin: 16px 0 8px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bozok-red);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .data-list {
+      padding-left: 20px;
+      margin: 12px 0;
+    }
+
+    .data-list li {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .data-list li strong {
+      color: var(--text);
+    }
+
+    .warning-box {
+      background: rgba(210, 20, 25, 0.06);
+      border: 1px solid rgba(210, 20, 25, 0.24);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--bozok-dark);
+    }
+
+    .btn-mail {
+      display: inline-block;
+      background: var(--bozok-red);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      margin-top: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-mail:hover {
+      background: var(--bozok-dark);
+    }
+
+    a {
+      color: var(--bozok-red);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 20px 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Bozok Topluluk</a>
+      <div class="top-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="privacy.html">Gizlilik Politikası</a>
+        <a class="active" href="delete-account.html">Hesap Silme</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="header-inner">
+      <h1>Hesap ve Veri Silme Talebi</h1>
+      <p>Bozok Topluluk (SharK Studio) hesabınızı ve ilişkili tüm verilerinizi kalıcı olarak silme rehberi</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Uygulama İçinden Anında Hesap Silme (Önerilen)</h2>
+      <p>
+        Hesabınızı herhangi bir bekleme süresi olmadan doğrudan <strong>Bozok Topluluk</strong> mobil
+        uygulaması üzerinden güvenli 6 haneli e-posta doğrulama kodu (OTP) ile kalıcı olarak silebilirsiniz:
+      </p>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>Bozok Topluluk uygulamasında hesabınıza giriş yapın ve sağ üst menüden <strong>Profilim</strong> ekranını açın.</div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>Sayfanın en altındaki kırmızı çerçeveli <strong>Hesabımı Sil</strong> butonuna dokunun.</div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>Uyarı ekranını inceleyin ve <strong>Doğrulama Kodu Gönder</strong> butonuna basarak <code>@ogr.bozok.edu.tr</code> e-posta adresinize 6 haneli onay kodu isteyin.</div>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <div>E-postanıza gelen 6 haneli kodu girip <strong>Hesabı Kalıcı Olarak Sil</strong> butonuna dokunun. İşlem onaylandığında hesabınız ve tüm verileriniz anında silinir ve oturumunuz kapatılır.</div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>2. E-posta ile Alternatif Hesap Silme Talebi</h2>
+      <p>
+        Uygulamaya erişemiyorsanız veya hesabınızı destek ekibimiz aracılığıyla sildirmek istiyorsanız,
+        kayıtlı <code>@ogr.bozok.edu.tr</code> e-posta adresinizden geliştirici iletişim adresimize
+        <strong>"Bozok Topluluk — Hesap Silme Talebi"</strong> konu başlığıyla e-posta gönderebilirsiniz.
+      </p>
+      <p>
+        Kimlik doğrulaması tamamlandıktan sonra hesabınız ve tüm ilişkili verileriniz en geç
+        <strong>7 iş günü</strong> içinde kalıcı olarak silinir ve tarafınıza onay e-postası iletilir.
+      </p>
+      <a class="btn-mail" href="mailto:sharkstudio.tr06@gmail.com?subject=Bozok%20Topluluk%20-%20Hesap%20Silme%20Talebi">
+        sharkstudio.tr06@gmail.com adresine talep gönder
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>3. Hangi Veriler Kalıcı Olarak Silinir?</h2>
+      <p>
+        Hesap silme işlemi tamamlandığında aşağıdaki tüm veri kategorileri <strong>anında ve geri döndürülemez biçimde</strong> silinir:
+      </p>
+      <ul class="data-list">
+        <li><strong>Kimlik Doğrulama Kaydı:</strong> E-posta adresi, kimlik bilgileri ve aktif oturum anahtarları (<code>auth.users</code>).</li>
+        <li><strong>Profil Bilgileri:</strong> Ad, soyad, telefon numarası, cinsiyet ve profil ayarları (<code>public.users</code>).</li>
+        <li><strong>Topluluk Üyelikleri:</strong> Katıldığınız tüm öğrenci toplulukları ve topluluk içi yetkiler (<code>community_members</code>).</li>
+        <li><strong>Etkinlik Katılımları:</strong> Kayıt olduğunuz tüm etkinlik katılımları (<code>event_participants</code>).</li>
+        <li><strong>Sohbet Mesajları ve Geri Bildirimler:</strong> Topluluk sohbetlerinde gönderdiğiniz mesajlar (<code>chat_messages</code>) ve ilettiğiniz öneri/geri bildirim kayıtları (<code>feedbacks</code>).</li>
+      </ul>
+      <div class="warning-box">
+        <strong>Önemli Bilgilendirme:</strong> Silinen hiçbir kişisel veri yedek amaçlı tutulmaz ve silme işlemi
+        tamamlandıktan sonra geri alınamaz. Uygulamayı tekrar kullanmak isterseniz yeniden kayıt olabilirsiniz.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 SharK Studio — Bozok Topluluk &middot; <a href="privacy.html">Gizlilik Politikası</a>
+  </footer>
+</body>
+</html>
